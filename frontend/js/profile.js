@@ -24,7 +24,7 @@ if (profileForm) {
 
             if (currentPhoto) {
                 photoPreview.src =
-                    `http://localhost:3000${currentPhoto}`;
+                    API_BASE_URL.replace(/\/api$/, "") + currentPhoto;
             }
 
         } catch (error) {
@@ -66,7 +66,7 @@ if (profileForm) {
         formData.append("photo", file);
 
         const response = await fetch(
-            "http://localhost:3000/api/upload",
+            `${API_BASE_URL}/upload`,
             {
                 method: "POST",
                 headers: {

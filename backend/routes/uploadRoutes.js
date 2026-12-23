@@ -2,13 +2,18 @@
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
+const fs = require("fs");
 const verifyToken = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
+// A Railway volume is mounted at uploads/ and starts empty
+const photoDir = path.join(__dirname, "..", "uploads", "profile-photos");
+fs.mkdirSync(photoDir, { recursive: true });
+
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, "uploads/profile-photos");
+        cb(null, photoDir);
     },
 
     filename: (req, file, cb) => {
