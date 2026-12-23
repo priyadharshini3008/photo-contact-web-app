@@ -3,6 +3,9 @@
 const searchInput = document.getElementById("searchInput");
 const contactGrid = document.getElementById("contactGrid");
 
+// Railway backend URL
+const BACKEND_URL = "https://photo-contact-web-app-production-c256c3ec.up.railway.app";
+
 // Store all contacts
 let allContacts = [];
 
@@ -12,7 +15,6 @@ async function getContactsForSearch() {
         const response = await apiRequest("/contacts");
         console.log("Contacts API response:", response);
 
-        // Handle API response
         allContacts = Array.isArray(response)
             ? response
             : response.contacts || [];
@@ -50,10 +52,16 @@ function displaySearchResults(contacts) {
         const image = document.createElement("img");
 
         image.src = contact.photo
-            ? "http://localhost:3000" + contact.photo
+            ? BACKEND_URL + contact.photo
             : "assets/images/default-avatar.png";
 
         image.alt = contact.name || "Contact photo";
+
+        // Show default image if uploaded image fails
+        image.onerror = function() {
+            this.onerror = null;
+            this.src = "assets/images/default-avatar.png";
+        };
 
         // Contact name
         const name = document.createElement("h3");
