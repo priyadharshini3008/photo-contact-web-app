@@ -9,24 +9,38 @@ async function apiRequest(endpoint, method = "GET", data = null) {
         headers: {}
     };
 
-    // Add authentication token
     if (token) {
         options.headers.Authorization = `Bearer ${token}`;
     }
 
-    // Send JSON data if provided
     if (data) {
         options.headers["Content-Type"] = "application/json";
         options.body = JSON.stringify(data);
     }
 
-    const response = await fetch(API_BASE_URL + endpoint, options);
+    try {
+        const response = await fetch(API_BASE_URL + endpoint, options);
 
-    const result = await response.json();
+        const text = await response.text();
 
-    if (!response.ok) {
-        throw new Error(result.message || "API request failed");
+        let result = {};
+
+        if (text) {
+            try {
+                result = JSON.parse(text);
+            } catch {
+                throw new Error("Server returned an invalid response.");
+            }
+        }
+
+        if (!response.ok) {
+            throw new Error(result.message || "API request failed");
+        }
+
+        return result;
+
+    } catch (error) {
+        console.error("API Error:", error);
+        throw error;
     }
-
-    return result;
 }
