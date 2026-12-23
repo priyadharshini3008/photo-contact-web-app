@@ -23,7 +23,7 @@ async function getContactsForSearch() {
         console.error("Search error:", error.message);
 
         if (contactGrid) {
-            contactGrid.innerHTML = "<p>Unable to load contact.</p>";
+            contactGrid.innerHTML = "<p>Unable to load contacts.</p>";
         }
     }
 }
