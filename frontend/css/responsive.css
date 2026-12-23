@@ -1,0 +1,203 @@
+
+/* =========================
+   TABLET SCREENS
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    /* Dashboard Header */
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+        background: linear-gradient(120deg, #526B3F, #34452B);
+    }
+
+    .dashboard-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    /* Dashboard */
+
+    .dashboard-container {
+        padding: 0 18px;
+        margin: 25px auto;
+    }
+
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    /* Contact Grid */
+
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    /* Contact Container */
+
+    .contact-container {
+        max-width: 480px;
+        width: calc(100% - 30px);
+        background: #F4F7EC;
+    }
+}
+
+
+/* =========================
+   MOBILE SCREENS
+========================= */
+
+@media screen and (max-width: 480px) {
+
+    /* Logo */
+
+    .logo {
+        font-size: 21px;
+        color: #FFFFFF;
+    }
+
+    /* Navigation */
+
+    .dashboard-header nav {
+        gap: 8px;
+    }
+
+    .dashboard-header nav a,
+    .dashboard-header nav button {
+        font-size: 13px;
+        padding: 8px 11px;
+    }
+
+    /* Welcome Section */
+
+    .welcome-section h1 {
+        font-size: 24px;
+        color: #34452B;
+    }
+
+    .welcome-section p {
+        font-size: 14px;
+        color: #68765C;
+    }
+
+    .welcome-section button {
+        width: 100%;
+        background: linear-gradient(135deg, #78945B, #526B3F);
+        color: #FFFFFF;
+    }
+
+    /* Contact Grid */
+
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    /* Contact Cards */
+
+    .contact-card {
+        padding: 12px;
+        background: #F4F7EC;
+    }
+
+    .contact-card > img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .contact-card h3 {
+        font-size: 16px;
+    }
+
+    /* Search */
+
+    .search-section {
+        margin: 20px 0;
+    }
+
+    .search-section input {
+        width: 100%;
+        font-size: 14px;
+        background: transparent;
+    }
+
+    /* Authentication */
+
+    .auth-container {
+        padding: 15px;
+        background: linear-gradient(135deg, #E8EEDC, #DCE5C8);
+    }
+
+    .auth-card {
+        padding: 24px 20px;
+        background: #F4F7EC;
+    }
+
+    /* Contact and Profile Pages */
+
+    .contact-container {
+        width: calc(100% - 30px);
+        margin: 20px auto;
+        padding: 22px;
+        background: #F4F7EC;
+    }
+
+    .contact-container h1 {
+        font-size: 23px;
+        color: #34452B;
+    }
+
+    .contact-photo,
+    #profilePreview {
+        width: 105px;
+        height: 105px;
+        border-color: #A9B987;
+    }
+
+    /* Action Buttons */
+
+    .action-buttons {
+        flex-direction: column;
+    }
+}
+
+
+/* =========================
+   SMALL MOBILE SCREENS
+========================= */
+
+@media screen and (max-width: 360px) {
+
+    .dashboard-header nav {
+        gap: 6px;
+    }
+
+    .dashboard-header nav a,
+    .dashboard-header nav button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .dashboard-container {
+        padding: 0 12px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        padding: 18px;
+    }
+
+    .contact-card {
+        padding: 12px;
+    }
+}

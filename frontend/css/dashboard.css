@@ -1,0 +1,319 @@
+
+/* =========================
+   DASHBOARD HEADER
+========================= */
+
+.dashboard-header {
+    background: linear-gradient(120deg, #526B3F, #34452B);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 18px rgba(52, 69, 43, 0.18);
+    border-bottom: 1px solid #34452B;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.5px;
+}
+
+/* Top Navigation */
+
+.dashboard-header nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-header nav a {
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.dashboard-header nav a:hover,
+.dashboard-header nav a.active {
+    background: #78945B;
+    color: #FFFFFF;
+}
+
+/* Logout Button */
+
+.dashboard-header nav button {
+    background: #A9B987;
+    color: #293A27;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dashboard-header nav button:hover {
+    background: #DCE5C8;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   DASHBOARD CONTAINER
+========================= */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* Welcome Section */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.welcome-section h1 {
+    color: #34452B;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #68765C;
+    font-size: 15px;
+}
+
+/* Add Contact Button */
+
+.welcome-section button {
+    background: linear-gradient(135deg, #78945B, #526B3F);
+    color: #FFFFFF;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(82, 107, 63, 0.18);
+}
+
+.welcome-section button:hover {
+    background: #34452B;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   SEARCH SECTION
+========================= */
+
+.search-section {
+    margin: 30px 0;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F4F7EC;
+    padding: 0 16px;
+    border: 1px solid #CBD7B8;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(52, 69, 43, 0.06);
+    transition: 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: #78945B;
+    box-shadow: 0 0 0 3px rgba(120, 148, 91, 0.13);
+}
+
+.search-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.search-section input {
+    width: 100%;
+    padding: 15px 0;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    color: #293A27;
+}
+
+.search-section input::placeholder {
+    color: #87927C;
+}
+
+.search-section input:focus {
+    outline: none;
+}
+
+/* =========================
+   CONTACT GRID
+========================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 22px;
+}
+
+/* Contact Card */
+
+.contact-card {
+    background: #F4F7EC;
+    padding: 20px;
+    border: 1px solid #CBD7B8;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(52, 69, 43, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(52, 69, 43, 0.15);
+}
+
+/* Contact Photo */
+
+.contact-card > img {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 14px;
+    border: 4px solid #DCE5C8;
+}
+
+.contact-card h3 {
+    color: #34452B;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.contact-card p {
+    color: #68765C;
+    margin: 7px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   CONTACT ACTION BUTTONS
+========================= */
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.contact-actions button:first-child {
+    padding: 9px 14px;
+    background: #526B3F;
+    color: #FFFFFF;
+    border-radius: 7px;
+}
+
+.contact-actions button:first-child:hover {
+    background: #34452B;
+}
+
+/* Edit and Delete Icons */
+
+.icon-button {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8EEDC;
+    border: 1px solid #CBD7B8;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0;
+    transition: 0.3s ease;
+}
+
+.icon-button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin: 0;
+}
+
+.icon-button:hover {
+    background: #DCE5C8;
+    transform: scale(1.06);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .dashboard-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .dashboard-header nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .dashboard-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-section button {
+        width: 100%;
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .contact-card {
+        padding: 12px;
+    }
+
+    .contact-card > img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}

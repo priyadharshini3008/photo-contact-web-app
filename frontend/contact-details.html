@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Details | Photo Contacts</title>
+
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="dashboard-header">
+
+    <div class="logo">Photo Contacts</div>
+
+    <nav class="main-nav">
+        <a href="dashboard.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" type="button">Logout</button>
+    </nav>
+
+</header>
+
+
+    <!-- Contact Form -->
+    <main class="contact-container">
+
+        <h1 id="pageTitle">Add New Contact</h1>
+
+        <form id="contactForm">
+
+            <!-- Contact Photo -->
+            <img
+                id="photoPreview"
+                class="contact-photo"
+                src="assets/images/default-avatar.png"
+                alt="Contact Photo"
+            >
+
+            <!-- Name -->
+            <div class="form-group">
+
+                <label for="name">Contact Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter contact name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Phone -->
+            <div class="form-group">
+
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter phone number"
+                >
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email address"
+                >
+
+            </div>
+
+
+            <!-- Photo Upload -->
+            <div class="form-group">
+
+                <label for="photo">Contact Photo</label>
+
+                <input
+                    type="file"
+                    id="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+
+            </div>
+
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+
+                <button type="submit" id="saveBtn">
+                    Save Contact
+                </button>
+
+                <button
+                    type="button"
+                    id="deleteBtn"
+                    class="delete-btn"
+                    hidden
+                >
+                    Delete Contact
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- Message -->
+        <p id="message"></p>
+
+
+        <!-- Back Button -->
+        <a href="dashboard.html" class="back-link">
+            ← Back to Contacts
+        </a>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="js/api.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/contact-details.js"></script>
+
+</body>
+</html>

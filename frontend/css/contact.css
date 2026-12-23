@@ -1,0 +1,227 @@
+
+/* =========================
+   CONTACT AND PROFILE CONTAINER
+========================= */
+
+.contact-container {
+    width: calc(100% - 30px);
+    max-width: 520px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #F4F7EC;
+    border: 1px solid #CBD7B8;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(52, 69, 43, 0.12);
+}
+
+/* Page Heading */
+
+.contact-container h1 {
+    text-align: center;
+    font-size: 28px;
+    color: #34452B;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   CONTACT AND PROFILE PHOTO
+========================= */
+
+.contact-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 20px;
+    background: #E8EEDC;
+    border: 4px solid #A9B987;
+}
+
+#profilePreview {
+    width: 125px;
+    height: 125px;
+    display: block;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #A9B987;
+}
+
+/* =========================
+   FORM
+========================= */
+
+#profileForm {
+    width: 100%;
+}
+
+.contact-container .form-group {
+    margin-bottom: 20px;
+}
+
+#profileForm .form-group {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+/* Labels */
+
+.contact-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #34452B;
+}
+
+/* Input Fields */
+
+.contact-container input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #CBD7B8;
+    border-radius: 9px;
+    font-size: 15px;
+    background: #E8EEDC;
+    color: #293A27;
+    transition: 0.3s ease;
+}
+
+.contact-container input:focus {
+    outline: none;
+    border-color: #78945B;
+    box-shadow: 0 0 0 3px rgba(120, 148, 91, 0.15);
+}
+
+.contact-container input::placeholder {
+    color: #87927C;
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.contact-container form button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #78945B, #526B3F);
+    color: #FFFFFF;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(82, 107, 63, 0.15);
+}
+
+.contact-container form button[type="submit"]:hover {
+    background: #34452B;
+    transform: translateY(-2px);
+}
+
+/* Update Profile Button */
+
+#updateProfileBtn {
+    margin-top: 8px;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action-buttons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 9px;
+    background: #526B3F;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.action-buttons button:hover {
+    background: #34452B;
+}
+
+/* Delete Button */
+
+.action-buttons .delete-btn {
+    background: #B75D50;
+}
+
+.action-buttons .delete-btn:hover {
+    background: #963F35;
+}
+
+/* =========================
+   BACK LINK
+========================= */
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #526B3F;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: #34452B;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message {
+    text-align: center;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+    color: #34452B;
+}
+
+/* =========================
+   PROFILE NAVIGATION
+========================= */
+
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+
+    .contact-container {
+        margin: 25px auto;
+        padding: 22px;
+    }
+
+    .contact-container h1 {
+        font-size: 23px;
+    }
+
+    .contact-photo,
+    #profilePreview {
+        width: 105px;
+        height: 105px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+}

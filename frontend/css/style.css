@@ -1,0 +1,191 @@
+
+/* =========================
+   RESET DEFAULT STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* =========================
+   COMMON BODY STYLING
+========================= */
+
+body {
+    color: #293A27;
+    background: #E8EEDC;
+    min-height: 100vh;
+}
+
+/* Links */
+
+a {
+    text-decoration: none;
+    color: #526B3F;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: #34452B;
+}
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+
+/* Input Fields */
+
+input {
+    outline: none;
+}
+
+/* =========================
+   LOGIN AND REGISTER
+========================= */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #E8EEDC, #DCE5C8);
+}
+
+/* Authentication Card */
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #F4F7EC;
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid #CBD7B8;
+    box-shadow: 0 12px 35px rgba(52, 69, 43, 0.13);
+}
+
+/* Form Heading */
+
+.auth-card h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #34452B;
+    font-size: 28px;
+}
+
+/* Form Description */
+
+.auth-card p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #68765C;
+    font-size: 15px;
+}
+
+/* Form Group */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+/* Labels */
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #34452B;
+}
+
+/* Input Fields */
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #CBD7B8;
+    border-radius: 9px;
+    font-size: 15px;
+    background: #E8EEDC;
+    color: #293A27;
+    transition: 0.3s ease;
+}
+
+/* Input Focus */
+
+.form-group input:focus {
+    border-color: #78945B;
+    box-shadow: 0 0 0 3px rgba(120, 148, 91, 0.15);
+}
+
+.form-group input::placeholder {
+    color: #87927C;
+}
+
+/* Form Buttons */
+
+.auth-card button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #78945B, #526B3F);
+    color: #FFFFFF;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(82, 107, 63, 0.15);
+}
+
+.auth-card button:hover {
+    background: #34452B;
+    transform: translateY(-2px);
+}
+
+/* Login and Registration Links */
+
+.auth-link {
+    margin-top: 22px;
+    text-align: center;
+    color: #526B3F;
+}
+
+.auth-link a {
+    font-weight: bold;
+    color: #526B3F;
+}
+
+.auth-link a:hover {
+    color: #34452B;
+}
+
+/* Message Display */
+
+#message {
+    margin-top: 15px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-card h1 {
+        font-size: 25px;
+    }
+}
