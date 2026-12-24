@@ -71,7 +71,7 @@ if (profileForm) {
                 method: "POST",
                 headers: {
                     Authorization:
-                        `Bearer ${localStorage.getItem("token")}`
+                        `Bearer ${sessionStorage.getItem("token")}`
                 },
                 body: formData
             }
@@ -129,13 +129,13 @@ if (profileForm) {
 
             // Update local user details
             const user = JSON.parse(
-                localStorage.getItem("user") || "{}"
+                sessionStorage.getItem("user") || "{}"
             );
 
             user.name = name;
             user.email = email;
 
-            localStorage.setItem(
+            sessionStorage.setItem(
                 "user",
                 JSON.stringify(user)
             );

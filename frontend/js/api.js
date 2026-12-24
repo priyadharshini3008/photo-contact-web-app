@@ -2,7 +2,7 @@
 const API_BASE_URL = "https://photo-contact-web-app-production-c256c3ec.up.railway.app/api";
 
 async function apiRequest(endpoint, method = "GET", data = null) {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     const options = {
         method: method,

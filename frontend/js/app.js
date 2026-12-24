@@ -1,7 +1,6 @@
-
 // Check whether the user is logged in
 function checkLogin() {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     if (!token) {
         window.location.href = "login.html";
@@ -10,8 +9,8 @@ function checkLogin() {
 
 // Logout function
 function logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
 
     window.location.href = "login.html";
 }

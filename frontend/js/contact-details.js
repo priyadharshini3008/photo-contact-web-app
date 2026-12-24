@@ -18,7 +18,7 @@ const contactId = params.get("id");
 let currentPhoto = null;
 
 // Check login
-if (!localStorage.getItem("token")) {
+if (!sessionStorage.getItem("token")) {
     window.location.href = "login.html";
 }
 
@@ -83,7 +83,7 @@ async function uploadPhoto(file) {
             method: "POST",
             headers: {
                 Authorization:
-                    `Bearer ${localStorage.getItem("token")}`
+                    `Bearer ${sessionStorage.getItem("token")}`
             },
             body: formData
         }

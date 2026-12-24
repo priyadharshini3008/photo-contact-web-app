@@ -66,9 +66,9 @@ if (loginForm) {
                 password
             });
 
-            localStorage.setItem("token", result.token);
+            sessionStorage.setItem("token", result.token);
 
-            localStorage.setItem(
+            sessionStorage.setItem(
                 "user",
                 JSON.stringify(result.user)
             );
