@@ -6,31 +6,45 @@ const contactGrid = document.getElementById("contactGrid");
 // Railway backend URL
 const BACKEND_URL = "https://photo-contact-web-app-production-c256c3ec.up.railway.app";
 
-// Store all contacts
+// Store currently displayed contacts
 let allContacts = [];
 
-// Get contacts from backend
-async function getContactsForSearch() {
+// Search timeout
+let searchTimeout;
+
+
+// 1. Fetch contacts from backend
+async function getContactsForSearch(searchValue = "") {
+
     try {
-        const response = await apiRequest("/contacts");
-        console.log("Contacts API response:", response);
+
+        const endpoint = `/contacts?search=${encodeURIComponent(searchValue)}`;
+
+        // Send search keyword to backend
+        const response = await apiRequest(endpoint);
+
+        console.log("Backend search response:", response);
 
         allContacts = Array.isArray(response)
             ? response
             : response.contacts || [];
 
+        // Display backend search results
         displaySearchResults(allContacts);
 
     } catch (error) {
+
         console.error("Search error:", error.message);
 
         if (contactGrid) {
-            contactGrid.innerHTML = "<p>Unable to load contacts.</p>";
+            contactGrid.innerHTML =
+                "<p>Unable to load contacts. Please try again.</p>";
         }
     }
 }
 
-// Display contacts
+
+// 2. Display contacts
 function displaySearchResults(contacts) {
 
     if (!contactGrid) return;
@@ -38,6 +52,7 @@ function displaySearchResults(contacts) {
     contactGrid.innerHTML = "";
 
     if (!contacts || contacts.length === 0) {
+
         contactGrid.innerHTML = "<p>No contacts found.</p>";
         return;
     }
@@ -48,6 +63,7 @@ function displaySearchResults(contacts) {
         const card = document.createElement("div");
         card.className = "contact-card";
 
+
         // Contact image
         const image = document.createElement("img");
 
@@ -57,63 +73,80 @@ function displaySearchResults(contacts) {
 
         image.alt = contact.name || "Contact photo";
 
-        // Show default image if uploaded image fails
+        // Default image if uploaded image fails
         image.onerror = function() {
             this.onerror = null;
             this.src = "assets/images/default-avatar.png";
         };
 
+
         // Contact name
         const name = document.createElement("h3");
         name.textContent = contact.name || "No name";
+
 
         // Phone number
         const phone = document.createElement("p");
         phone.textContent = contact.phone || "No phone number";
 
+
         // Email
         const email = document.createElement("p");
         email.textContent = contact.email || "No email";
 
+
         // View Details button
         const viewButton = document.createElement("button");
+
         viewButton.type = "button";
         viewButton.textContent = "View Details";
 
         viewButton.addEventListener("click", function() {
+
             window.location.href =
                 "contact-details.html?id=" + contact.id;
+
         });
+
 
         // Edit button
         const editButton = document.createElement("button");
+
         editButton.type = "button";
         editButton.className = "icon-button";
         editButton.title = "Edit Contact";
 
         const editIcon = document.createElement("img");
+
         editIcon.src = "assets/icons/edit.svg";
         editIcon.alt = "Edit";
 
         editButton.appendChild(editIcon);
 
         editButton.addEventListener("click", function() {
+
             window.location.href =
                 "contact-details.html?id=" + contact.id;
+
         });
+
 
         // Delete button
         const deleteButton = document.createElement("button");
+
         deleteButton.type = "button";
         deleteButton.className = "icon-button";
         deleteButton.title = "Delete Contact";
 
         const deleteIcon = document.createElement("img");
+
         deleteIcon.src = "assets/icons/delete.svg";
         deleteIcon.alt = "Delete";
 
         deleteButton.appendChild(deleteIcon);
 
+
+        // Delete contact from backend
         deleteButton.addEventListener("click", async function() {
 
             const confirmDelete = confirm(
@@ -124,6 +157,7 @@ function displaySearchResults(contacts) {
             if (!confirmDelete) return;
 
             try {
+
                 await apiRequest(
                     "/contacts/" + contact.id,
                     "DELETE"
@@ -131,15 +165,23 @@ function displaySearchResults(contacts) {
 
                 alert("Contact deleted successfully!");
 
-                await getContactsForSearch();
+                // Refresh current search results
+                await getContactsForSearch(
+                    searchInput ? searchInput.value.trim() : ""
+                );
 
             } catch (error) {
+
                 alert("Delete failed: " + error.message);
+
             }
+
         });
+
 
         // Action buttons
         const actionButtons = document.createElement("div");
+
         actionButtons.className = "contact-actions";
 
         actionButtons.append(
@@ -148,7 +190,8 @@ function displaySearchResults(contacts) {
             deleteButton
         );
 
-        // Add elements to card
+
+        // Add all elements to contact card
         card.append(
             image,
             name,
@@ -157,35 +200,35 @@ function displaySearchResults(contacts) {
             actionButtons
         );
 
-        // Add card to grid
+
+        // Add card to contact grid
         contactGrid.appendChild(card);
 
     });
+
 }
 
-// Search contacts
+
+// 3. Search contacts through backend
 if (searchInput) {
 
     searchInput.addEventListener("input", function() {
 
-        const searchValue = searchInput.value
-            .toLowerCase()
-            .trim();
+        const searchValue = searchInput.value.trim();
 
-        const filteredContacts = allContacts.filter(function(contact) {
+        // Wait until user pauses typing
+        clearTimeout(searchTimeout);
 
-            return (
-                (contact.name || "").toLowerCase().includes(searchValue) ||
-                (contact.phone || "").toLowerCase().includes(searchValue) ||
-                (contact.email || "").toLowerCase().includes(searchValue)
-            );
+        searchTimeout = setTimeout(function() {
 
-        });
+            getContactsForSearch(searchValue);
 
-        displaySearchResults(filteredContacts);
+        }, 300);
 
     });
 
-    // Load contacts when dashboard opens
+
+    // 4. Load all contacts when dashboard opens
     getContactsForSearch();
+
 }

@@ -7,13 +7,45 @@ const router = express.Router();
 
 router.use(verifyToken);
 
-// 1. View logged-in user's contacts
+// 1. View and search logged-in user's contacts
 router.get("/", (req, res) => {
-    const sql = "SELECT * FROM contacts WHERE user_id = ?";
 
-    db.query(sql, [req.user.id], (err, results) => {
+    const search = String(req.query.search || "").trim();
+
+    let sql;
+    let params;
+
+    if (search) {
+        sql = `
+            SELECT * FROM contacts
+            WHERE user_id = ?
+            AND (
+                name LIKE ?
+                OR phone LIKE ?
+                OR email LIKE ?
+            )
+        `;
+
+        const keyword = `%${search}%`;
+
+        params = [
+            req.user.id,
+            keyword,
+            keyword,
+            keyword
+        ];
+
+    } else {
+        sql = "SELECT * FROM contacts WHERE user_id = ?";
+        params = [req.user.id];
+    }
+
+    db.query(sql, params, (err, results) => {
         if (err) {
-            return res.status(500).json({ message: "Database error" });
+            console.error("Contacts search error:", err);
+            return res.status(500).json({
+                message: "Database error"
+            });
         }
 
         res.json(results);
@@ -25,7 +57,9 @@ router.post("/", (req, res) => {
     const { name, phone, email, photo } = req.body;
 
     if (!name) {
-        return res.status(400).json({ message: "Contact name is required" });
+        return res.status(400).json({
+            message: "Contact name is required"
+        });
     }
 
     const sql = `
@@ -38,7 +72,9 @@ router.post("/", (req, res) => {
         [req.user.id, name, phone || null, email || null, photo || null],
         (err, result) => {
             if (err) {
-                return res.status(500).json({ message: "Could not add contact" });
+                return res.status(500).json({
+                    message: "Could not add contact"
+                });
             }
 
             res.status(201).json({
@@ -61,17 +97,30 @@ router.put("/:id", (req, res) => {
 
     db.query(
         sql,
-        [name, phone || null, email || null, photo || null, req.params.id, req.user.id],
+        [
+            name,
+            phone || null,
+            email || null,
+            photo || null,
+            req.params.id,
+            req.user.id
+        ],
         (err, result) => {
             if (err) {
-                return res.status(500).json({ message: "Could not update contact" });
+                return res.status(500).json({
+                    message: "Could not update contact"
+                });
             }
 
             if (result.affectedRows === 0) {
-                return res.status(404).json({ message: "Contact not found" });
+                return res.status(404).json({
+                    message: "Contact not found"
+                });
             }
 
-            res.json({ message: "Contact updated successfully" });
+            res.json({
+                message: "Contact updated successfully"
+            });
         }
     );
 });
@@ -82,14 +131,20 @@ router.delete("/:id", (req, res) => {
 
     db.query(sql, [req.params.id, req.user.id], (err, result) => {
         if (err) {
-            return res.status(500).json({ message: "Could not delete contact" });
+            return res.status(500).json({
+                message: "Could not delete contact"
+            });
         }
 
         if (result.affectedRows === 0) {
-            return res.status(404).json({ message: "Contact not found" });
+            return res.status(404).json({
+                message: "Contact not found"
+            });
         }
 
-        res.json({ message: "Contact deleted successfully" });
+        res.json({
+            message: "Contact deleted successfully"
+        });
     });
 });
 
